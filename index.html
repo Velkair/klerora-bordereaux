@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Klerora - Bordereaux</title>
+<meta name="description" content="Regroupe et recadre les bordereaux Vinted en 10 × 15 cm pour imprimante thermique.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com data:;img-src 'self' data: blob:;connect-src 'self' https://gmail.googleapis.com https://fonts.googleapis.com https://fonts.gstatic.com;worker-src 'self' blob:;object-src 'none';base-uri 'none'">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0c0d10">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Bordereaux">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0c0d10;--panel:#181a20;--line:#30343f;--ink:#f5f6f8;--soft:#aab0bd;--blue:#3c62ff;--warn:#ffc53d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1180px;margin:auto;padding:calc(28px + env(safe-area-inset-top,0px)) 16px 160px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;font-weight:800;margin:0;letter-spacing:-.02em}
+h2{font-size:22px;margin:0}
+p{margin:0}
+button,.btn{font:700 15px/1 Manrope,system-ui,sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:#272a33;color:var(--ink);cursor:pointer}
+button:hover{background:#343843}
+button.main{background:var(--blue);color:#fff}button.main:hover{background:#5476ff}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #9db0ff;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+#drop{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:24px;padding:36px;border-radius:24px;background:var(--blue);color:#fff;cursor:pointer}
+#drop.over{background:#5476ff}
+#drop b{display:block;font-size:clamp(24px,3.4vw,34px);line-height:1.1;font-weight:800;margin-bottom:10px}
+#drop .btn{display:inline-flex;align-items:center;margin-top:20px;background:#fff;color:#10131c;min-height:48px}
+#drop svg{width:100%;height:auto;max-height:270px}
+#drop.small{padding:18px 22px;grid-template-columns:minmax(0,1fr)}
+#drop.small svg,#drop.small p{display:none}
+#drop.small b{font-size:19px;margin:0}#drop.small .btn{margin-top:12px}
+#file{position:absolute;opacity:0;width:1px;height:1px}
+#file:focus-visible+#drop{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:640px){#drop{grid-template-columns:minmax(0,1fr);padding:24px}#drop svg{max-height:190px}}
+#msg{margin-top:14px;color:var(--warn)}#msg a{color:inherit;display:block}
+#gm{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-top:22px}#gm p{color:var(--soft);flex:1 1 260px}
+#gmail{min-height:56px;font-size:18px;padding:0 26px;background:#fff;color:#10131c}#gmail:hover{background:#dfe5ff}
+@media(max-width:640px){#gm button{width:100%}}
+</style>
+<h1>Bordereaux en 10 × 15</h1>
+<div id="gm"><button id="gmail" class="main">Récupérer mes bordereaux Vinted</button><button id="again" hidden>Reprendre les déjà traités</button><p>Un seul bouton : l’outil lit les mails « Bordereau d’envoi » de Vinted dans ton Gmail et regroupe tout.</p></div>
+<input id="file" type="file" accept="application/pdf,.pdf" multiple aria-label="Choisir des bordereaux PDF">
+<label id="drop" for="file">
+<div><b id="dropt">Ou dépose tes PDF ici</b>
+<p>L’étiquette est isolée, redressée et mise au format de ton imprimante. Les PDF sont traités sur ton appareil.</p>
+<span class="btn">Choisir des PDF</span></div>
+<svg viewBox="0 0 420 260" aria-hidden="true">
+<rect x="10" y="10" width="170" height="240" rx="4" fill="#2a49d0"/><g fill="#5c7bff"><rect x="108" y="30" width="56" height="7"/><rect x="108" y="46" width="44" height="7"/><rect x="108" y="62" width="52" height="7"/><rect x="26" y="168" width="130" height="7"/><rect x="26" y="184" width="104" height="7"/><rect x="26" y="200" width="118" height="7"/></g>
+<rect x="18" y="18" width="80" height="120" fill="#fff"/><path d="M103 10v133H10" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M200 130h42m-13-13 13 13-13 13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="lab"><rect x="262" y="16" width="152" height="228" rx="8" fill="#fff"/><path d="M280 36v52M287 36v52M296 36v52M301 36v52M311 36v52M322 36v52M327 36v52M337 36v52M347 36v52M352 36v52M363 36v52M373 36v52M379 36v52M390 36v52M396 36v52" stroke="#10131c" stroke-width="4"/><g fill="#10131c"><rect x="278" y="104" width="76" height="9"/><rect x="278" y="122" width="100" height="9"/><rect x="278" y="140" width="62" height="9"/><rect x="278" y="172" width="52" height="52"/><rect x="346" y="172" width="52" height="24"/><rect x="346" y="206" width="38" height="8"/></g><g fill="#fff"><rect x="286" y="180" width="12" height="12"/><rect x="310" y="180" width="12" height="12"/><rect x="286" y="204" width="12" height="12"/><rect x="308" y="202" width="7" height="7"/></g></g>
+</svg></label>
+<p id="msg" role="status"></p>
+
+<style>
+#head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:30px 0 14px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;list-style:none;margin:0;padding:0}
+#list li{background:var(--panel);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+#list li.check{box-shadow:inset 0 0 0 2px var(--warn)}
+#list canvas{width:100%;aspect-ratio:2/3;border-radius:6px;background:#fff;display:block}
+#list strong{font-size:18px;font-weight:800;line-height:1.2}
+#list p{font-size:14px;line-height:1.4;color:var(--ink);overflow-wrap:anywhere}#list small{font-size:14px;color:var(--soft);display:block}#list .check small{color:var(--warn)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1;padding:0 10px}
+@media(max-width:520px){#list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#list li{padding:9px}.row button{flex:1 1 100%}}
+#how{margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;border-top:1px solid var(--line);padding-top:26px}
+#how h2{margin-bottom:8px}#how p{color:var(--soft)}
+</style>
+<section id="work" hidden>
+<div id="head"><h2 id="count"></h2><button id="clear">Tout effacer</button></div>
+<ul id="list"></ul>
+</section>
+<section id="how">
+<div><h2>Sur Mac ou PC</h2><p>Ouvre le PDF créé, choisis ton imprimante, le papier 100 × 150 mm et l’échelle 100 %.</p></div>
+<div><h2>Sur iPhone</h2><p>Touche « Créer le PDF », puis choisis l’application de ton imprimante (ou Fichiers) et lance toutes les pages.</p></div>
+<div><h2>Avant de coller</h2><p>Regarde chaque aperçu : le cadre doit être complet et aucun code coupé.</p></div>
+</section>
+</main>
+
+<style>
+#bar{position:fixed;inset:auto 0 0;background:var(--panel);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+#bar>div{max-width:1148px;margin:auto;display:flex;gap:12px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#bar label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+#bar input{width:22px;height:22px;accent-color:var(--blue);flex:none}
+#save{min-height:50px;padding:0 24px;font-size:16px}
+@media(max-width:640px){#save{width:100%}#bar label{font-size:15px}}
+</style>
+<div id="bar" hidden><div><label><input id="slip" type="checkbox"><span>Ajouter la fiche à glisser dans le colis</span></label><button id="save" class="main"></button></div></div>
+
+<style>
+dialog{border:0;border-radius:20px;background:var(--panel);color:var(--ink);padding:18px;width:min(620px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto}
+dialog::backdrop{background:#000b}
+#stage{position:relative;margin:12px auto;width:fit-content;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
+#stage canvas{display:block;background:#fff}
+#box{position:absolute;border:3px solid var(--blue);box-shadow:0 0 0 2000px #0007;cursor:move}
+#box i{position:absolute;width:44px;height:44px}
+#box i::after{content:"";position:absolute;inset:13px;border-radius:50%;background:var(--blue);border:2px solid #fff}
+#box [data-c=nw]{left:-22px;top:-22px;cursor:nwse-resize}#box [data-c=ne]{right:-22px;top:-22px;cursor:nesw-resize}
+#box [data-c=sw]{left:-22px;bottom:-22px;cursor:nesw-resize}#box [data-c=se]{right:-22px;bottom:-22px;cursor:nwse-resize}
+#memo{display:flex;gap:10px;align-items:center;min-height:44px;margin-bottom:8px}#memo input{width:22px;height:22px;accent-color:var(--blue);flex:none}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Ajuster le cadre</h2>
+<div id="stage"><canvas id="pc"></canvas><div id="box"><i data-c="nw"></i><i data-c="ne"></i><i data-c="sw"></i><i data-c="se"></i></div></div>
+<label id="memo"><input id="mem" type="checkbox"><span id="memt"></span></label>
+<div class="row"><button id="no">Annuler</button><button id="ok" class="main">Valider</button></div></dialog>
+
+<script src="lib/pdf.min.js"></script>
+<script src="lib/pdf-lib.min.js"></script>
+<script src="config.js"></script>
+<script>{
+const $=i=>document.getElementById(i), W=283.465, H=425.197, M=4.25; // 100 x 150 mm, marge 1,5 mm
+// Cadres en points, origine en haut à gauche de la page A4. rot = rotation horaire à appliquer.
+const KNOWN={
+ 'Vinted Go':{box:[12,12,286,408],rot:0},
+ 'Mondial Relay':{box:[19.4,19.4,303.5,445.3],rot:0,slip:[323.4,190,588,330]},
+ 'Chronopost':{box:[91.5,510.5,551,825.5],rot:270,slip:[347,25,568,136]}};
+const NAMES=[['Vinted Go',/vintedgo|vinted go/i],['Chronopost',/chronopost|shop2shop/i],['Mondial Relay',/mondial relay|inpost|punto pack|point relais®/i],['Colissimo',/colissimo|la poste/i],['Relais Colis',/relais colis/i],['UPS',/\bUPS\b/],['DHL',/\bDHL\b/],['DPD',/\bDPD\b/],['GLS',/\bGLS\b/]];
+let items=[],cur=null,sel=null,uid=0,ready=null,busy=false;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const mark=l=>store.set('done',[...new Set([...store.get('done',[]),...l.map(i=>i.mid).filter(Boolean)])].slice(-500));
+if(self.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';
+$('slip').checked=store.get('slip',false);
+
+async function render(page,scale){
+ const v=page.getViewport({scale}),c=document.createElement('canvas');
+ c.width=Math.ceil(v.width);c.height=Math.ceil(v.height);
+ const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+ await page.render({canvasContext:x,viewport:v}).promise;return c}
+
+function inkMap(c){const {width:w,height:h}=c,d=c.getContext('2d').getImageData(0,0,w,h).data,o=new Uint8Array(w*h);
+ for(let i=0;i<o.length;i++)o[i]=d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11<170?1:0;return{o,w,h}}
+function bounds({o,w,h},[a,b,c,d]){let r=[1e9,1e9,-1,-1];
+ for(let y=Math.max(0,b|0);y<Math.min(h,d);y++)for(let x=Math.max(0,a|0);x<Math.min(w,c);x++)if(o[y*w+x]){if(x<r[0])r[0]=x;if(y<r[1])r[1]=y;if(x>r[2])r[2]=x;if(y>r[3])r[3]=y}
+ return r[2]<0?null:[r[0],r[1],r[2]+1,r[3]+1]}
+// Le modèle n'est gardé que si le cadre du transporteur se trouve vraiment à cet endroit.
+function fits(m,b){const r=bounds(m,b);return!!r&&Math.abs(r[0]-b[0])<6&&Math.abs(r[1]-b[1])<6&&Math.abs(r[2]-b[2])<6&&Math.abs(r[3]-b[3])<6}
+// Autres transporteurs : plus grand bloc d'encre d'un seul tenant.
+function guess(m){const g=4,w=Math.ceil(m.w/g),h=Math.ceil(m.h/g),a=new Uint8Array(w*h),n=new Uint32Array(w*h);
+ for(let y=0;y<m.h;y++)for(let x=0;x<m.w;x++)if(m.o[y*m.w+x])n[(y/g|0)*w+(x/g|0)]++;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(n[y*w+x])for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){const X=x+i,Y=y+j;if(X>=0&&Y>=0&&X<w&&Y<h)a[Y*w+X]=1}
+ let best=null,top=0;
+ for(let s=0;s<a.length;s++)if(a[s]===1){const q=[s];a[s]=2;let r=[w,h,0,0],ink=0;
+  while(q.length){const p=q.pop(),x=p%w,y=p/w|0;ink+=n[p];r=[Math.min(r[0],x),Math.min(r[1],y),Math.max(r[2],x),Math.max(r[3],y)];
+   for(const[X,Y]of[[x-1,y],[x+1,y],[x,y-1],[x,y+1]])if(X>=0&&Y>=0&&X<w&&Y<h&&a[Y*w+X]===1){a[Y*w+X]=2;q.push(Y*w+X)}}
+  const bw=r[2]-r[0],bh=r[3]-r[1],score=Math.sqrt(bw*bh)*Math.sqrt(ink);
+  if(bw>8&&bh>8&&score>top){top=score;best=r}}
+ if(!best)return null;
+ const b=bounds(m,[best[0]*g,best[1]*g,(best[2]+1)*g,(best[3]+1)*g]);
+ return[Math.max(0,b[0]-2),Math.max(0,b[1]-2),Math.min(m.w,b[2]+2),Math.min(m.h,b[3]+2)]}
+function turn(text,v,b){const n={0:0,90:0,180:0,270:0};
+ for(const t of text.items){if(!t.str.trim())continue;const q=pdfjsLib.Util.transform(v.transform,t.transform);
+  if(q[4]<b[0]||q[4]>b[2]||q[5]<b[1]||q[5]>b[3])continue;
+  n[((Math.round(Math.atan2(q[1],q[0])*2/Math.PI)*90)+360)%360]+=t.str.length}
+ const a=+Object.entries(n).sort((x,y)=>y[1]-x[1])[0][0];let r=(360-a)%360;
+ const w=b[2]-b[0],h=b[3]-b[1],land=r%180?h>w*1.15:w>h*1.15;return land?(r+270)%360:r}
+
+async function add(files){
+ if(busy)return;
+ if(!self.pdfjsLib||!self.PDFLib){$('msg').textContent='Le moteur PDF n’a pas pu se charger. Vérifie ta connexion puis recharge la page.';return}
+ busy=true;const bad=[];let dup=0,k=0;
+ for(const f of files){k++;$('msg').textContent=`Lecture ${k} sur ${files.length}…`;
+  try{const bytes=new Uint8Array(await f.arrayBuffer());
+   const lib=await PDFLib.PDFDocument.load(bytes);
+   const doc=await pdfjsLib.getDocument({data:bytes.slice(),isEvalSupported:false}).promise;
+   for(let p=1;p<=doc.numPages;p++){
+    const page=await doc.getPage(p),v=page.getViewport({scale:1}),text=await page.getTextContent();
+    const str=text.items.map(t=>t.str).join(' '),map=inkMap(await render(page,1));
+    if(!bounds(map,[0,0,map.w,map.h]))continue;
+    const key=str.length>30?str:f.name+f.size+p;
+    if(items.some(i=>i.key===key)){dup++;continue}
+    const name=NAMES.find(n=>n[1].test(str))?.[0]||'Autre transporteur',mem=store.get('crop:'+name,null),kn=KNOWN[name];
+    const it={id:++uid,key,name,file:f.name,page,lib,n:p-1,ok:true,slip:null,...f.meta};
+    if(v.width<345&&v.height<485&&v.width>200){it.box=[0,0,v.width,v.height];it.rot=v.width>v.height?270:0}
+    else if(mem&&mem.box[2]<=v.width+1&&mem.box[3]<=v.height+1){it.box=mem.box;it.rot=mem.rot;it.ok=!!bounds(map,mem.box)}
+    else if(kn&&fits(map,kn.box)){it.box=kn.box;it.rot=kn.rot}
+    else{it.box=guess(map)||[0,0,v.width,v.height];it.rot=turn(text,v,it.box);it.ok=false}
+    if(kn?.slip&&fits(map,kn.box))it.slip=kn.slip;
+    await preview(it);items.push(it);draw()}
+  }catch(e){console.error(e);bad.push(f.name)}}
+ busy=false;
+ $('msg').textContent=[bad.length?`Impossible de lire : ${bad.join(', ')}. Vérifie que c’est bien un PDF non protégé.`:'',dup?`${dup} bordereau${dup>1?'x':''} déjà présent${dup>1?'s':''}, ignoré${dup>1?'s':''}.`:''].join(' ').trim();draw()}
+
+function place(box,rot){const w=box[2]-box[0],h=box[3]-box[1],[rw,rh]=rot%180?[h,w]:[w,h],s=Math.min((W-2*M)/rw,(H-2*M)/rh,1.5);
+ return{w,h,s,rw:rw*s,rh:rh*s,ox:(W-rw*s)/2,oy:(H-rh*s)/2}}
+async function preview(it){const z=2,src=await render(it.page,z),c=it.cv||=document.createElement('canvas'),k=1.8,g=place(it.box,it.rot);
+ c.width=W*k;c.height=H*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+ x.translate(c.width/2,c.height/2);x.rotate(it.rot*Math.PI/180);const w=g.w*g.s*k,h=g.h*g.s*k;
+ x.drawImage(src,it.box[0]*z,it.box[1]*z,g.w*z,g.h*z,-w/2,-h/2,w,h);src.width=0}
+
+function draw(){ready=null;const n=items.length,s=n>1?'s':'',bad=items.filter(i=>!i.ok).length;
+ $('work').hidden=$('bar').hidden=!n;$('drop').classList.toggle('small',!!n);$('dropt').textContent=n?'Ajouter d’autres bordereaux':'Ou dépose tes PDF ici';
+ $('count').textContent=`${n} étiquette${s} prête${s}`+(bad?`, dont ${bad} à vérifier`:'');
+ const extra=$('slip').checked?items.filter(i=>i.slip).length:0;
+ $('save').textContent=`Créer le PDF (${n+extra} page${n+extra>1?'s':''})`;$('save').disabled=busy;
+ $('list').replaceChildren(...items.map(it=>{const li=document.createElement('li');li.className=it.ok?'':'check';
+  it.cv.setAttribute('role','img');it.cv.setAttribute('aria-label','Aperçu étiquette '+it.name);
+  const d=document.createElement('div'),b=document.createElement('strong'),m=document.createElement('small'),r=document.createElement('div');
+  b.textContent=it.name;m.textContent=it.ok?'Cadre reconnu':'Cadre à vérifier';d.append(b,m);if(it.art){const a=document.createElement('p');a.textContent=it.art;d.append(a)}if(it.due){const a=document.createElement('small');a.textContent='À envoyer avant le '+it.due;d.append(a)}r.className='row';
+  for(const[t,f]of[['Ajuster',()=>open(it)],['Tourner',async()=>{it.rot=(it.rot+90)%360;await preview(it)}],['Retirer',()=>{mark([it]);items=items.filter(i=>i!==it);draw()}]]){const q=document.createElement('button');q.textContent=t;q.setAttribute('aria-label',t+' '+it.name);q.onclick=f;r.append(q)}
+  li.append(it.cv,d,r);return li}))}
+
+async function build(){const {PDFDocument,degrees}=PDFLib,out=await PDFDocument.create();
+ out.setTitle('Bordereaux 10x15');
+ const put=async(it,box,rot)=>{const v=it.page.getViewport({scale:1}),a=v.convertToPdfPoint(box[0],box[1]),b=v.convertToPdfPoint(box[2],box[3]);
+  const R=(rot+v.rotation)%360,g=place(box,rot);
+  const e=await out.embedPage(it.lib.getPage(it.n),{left:Math.min(a[0],b[0]),right:Math.max(a[0],b[0]),bottom:Math.min(a[1],b[1]),top:Math.max(a[1],b[1])});
+  const p=out.addPage([W,H]),[x,y]={0:[0,0],270:[g.rw,0],180:[g.rw,g.rh],90:[0,g.rh]}[R];
+  p.drawPage(e,{x:g.ox+x,y:g.oy+y,xScale:g.s,yScale:g.s,rotate:degrees((360-R)%360)})};
+ for(const it of items){await put(it,it.box,it.rot);if($('slip').checked&&it.slip)await put(it,it.slip,0)}
+ return out.save()}
+const touch=matchMedia('(pointer:coarse)').matches;
+async function give(){const {file,list}=ready;let note='PDF enregistré. Imprime-le à 100 % sur papier 100 × 150 mm.';
+ if(touch&&navigator.canShare?.({files:[file]})){
+  try{await navigator.share({files:[file]});note='PDF envoyé. Imprime toutes les pages.'}
+  catch(e){if(e.name==='NotAllowedError'){$('save').textContent='Partager le PDF';$('msg').textContent='Le PDF est prêt : touche « Partager le PDF ».';return}$('msg').textContent='Partage annulé. Tu peux réessayer.';ready=null;draw();return}}
+ else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+ mark(list);ready=null;draw();$('msg').textContent=note;$('msg').scrollIntoView({block:'center'})}
+$('save').onclick=async()=>{if(ready)return give();const b=$('save');b.disabled=true;b.textContent='Création…';
+ try{const data=await build(),d=new Date(),z=n=>String(n).padStart(2,'0');
+  ready={file:new File([data],`Bordereaux 10x15 ${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}h${z(d.getMinutes())}.pdf`,{type:'application/pdf'}),list:[...items]};b.disabled=false}
+ catch(e){console.error(e);draw();$('msg').textContent='Le PDF n’a pas pu être créé. Retire le dernier bordereau ajouté puis réessaie.';return}
+ await give()};
+
+async function open(it){cur=it;sel=[...it.box];const v=it.page.getViewport({scale:1});$('dlg').showModal();
+ const z=Math.min(($('dlg').clientWidth-36)/v.width,(innerHeight*.62)/v.height),src=await render(it.page,z*2),c=$('pc');
+ c.width=src.width;c.height=src.height;c.style.width=v.width*z+'px';c.style.height=v.height*z+'px';c.getContext('2d').drawImage(src,0,0);
+ cur.z=z;cur.pw=v.width;cur.ph=v.height;$('mem').checked=!it.ok;$('memt').textContent=`Retenir ce cadre pour ${it.name}`;$('memo').hidden=it.name==='Autre transporteur';show()}
+function show(){const s=$('box').style,z=cur.z;s.left=sel[0]*z+'px';s.top=sel[1]*z+'px';s.width=(sel[2]-sel[0])*z+'px';s.height=(sel[3]-sel[1])*z+'px'}
+let g=null;const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+$('box').onpointerdown=e=>{e.preventDefault();$('box').setPointerCapture(e.pointerId);g={x:e.clientX,y:e.clientY,s:[...sel],c:e.target.dataset.c||''}};
+$('box').onpointermove=e=>{if(!g)return;const dx=(e.clientX-g.x)/cur.z,dy=(e.clientY-g.y)/cur.z,[a,b,c,d]=g.s;
+ if(!g.c){const x=cl(dx,-a,cur.pw-c),y=cl(dy,-b,cur.ph-d);sel=[a+x,b+y,c+x,d+y]}
+ else{if(g.c[1]==='w')sel[0]=cl(a+dx,0,c-40);else sel[2]=cl(c+dx,a+40,cur.pw);if(g.c[0]==='n')sel[1]=cl(b+dy,0,d-40);else sel[3]=cl(d+dy,b+40,cur.ph)}show()};
+$('box').onpointerup=$('box').onpointercancel=()=>g=null;
+$('no').onclick=()=>$('dlg').close();
+$('ok').onclick=async()=>{cur.box=sel;cur.ok=true;if($('mem').checked&&!$('memo').hidden)store.set('crop:'+cur.name,{box:sel,rot:cur.rot});$('dlg').close();await preview(cur);draw()};
+
+// Gmail : connexion Google directe, lecture seule. Le jeton reste sur l'appareil et expire en une heure.
+const API='https://gmail.googleapis.com/gmail/v1/users/me/',HERE=location.origin+location.pathname.replace(/index\.html$/,'');
+function login(all){const st=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16)).join("");store.set('oauth',{st,all});
+ location.href='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:self.GOOGLE_CLIENT_ID,redirect_uri:HERE,response_type:'token',scope:'https://www.googleapis.com/auth/gmail.readonly',state:st})}
+async function api(p){const r=await fetch(API+p,{headers:{Authorization:'Bearer '+store.get('tok',{}).t}});
+ if(r.status===401){store.set('tok',{});throw Object.assign(new Error('401'),{auth:true})}if(!r.ok)throw new Error('Gmail '+r.status);return r.json()}
+const b64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const parts=p=>[p,...(p.parts||[]).flatMap(parts)];
+async function fetchMail(all){
+ if(busy)return;const say=t=>$('msg').textContent=t;
+ if(!self.GOOGLE_CLIENT_ID)return say('La connexion Google n’est pas encore configurée. En attendant, choisis tes PDF juste en dessous.');
+ const tok=store.get('tok',{});if(!tok.t||tok.x<Date.now()+6e4)return login(all);
+ busy=true;$('gmail').disabled=true;$('again').hidden=true;say('Connexion à Gmail…');
+ const files=[],failed=[];let skipped=0,old=0,err='';
+ try{const list=(await api('messages?'+new URLSearchParams({q:'from:no-reply@vinted.fr subject:bordereau newer_than:10d',includeSpamTrash:true,maxResults:100}))).messages||[];
+  const done=new Set(all?[]:store.get('done',[]));let k=0;
+  for(const {id} of list.reverse()){k++;say(`Bordereau ${k} sur ${list.length}…`);
+   if(done.has(id)){skipped++;continue}
+   if(items.some(i=>i.mid===id))continue;
+   let subj='un bordereau';
+   try{const m=await api('messages/'+id),h=n=>m.payload.headers.find(x=>x.name.toLowerCase()===n)?.value||'';
+    subj=h('subject')||subj;const pdf=parts(m.payload).find(x=>x.filename&&/\.pdf$/i.test(x.filename)&&x.body?.attachmentId);
+    if(!pdf||!/bordereau/i.test(subj)||!/@vinted\.[a-z.]+>?$/i.test(h('from')))continue;
+    const d=subj.match(/avant le (\d\d)\/(\d\d)\/(\d{4})(?: (\d+) h (\d+))?/);
+    if(d&&new Date(d[3],d[2]-1,d[1],d[4]??23,d[5]??59)<new Date()){old++;continue}
+    const f=new File([b64((await api(`messages/${id}/attachments/${pdf.body.attachmentId}`)).data)],pdf.filename,{type:'application/pdf'});
+    f.meta={mid:id,art:subj.match(/ pour (.+)$/)?.[1]||'',due:d?`${d[1]}/${d[2]}${d[4]?` ${d[4]} h`:''}`:''};files.push(f)
+   }catch(e){if(e.auth)throw e;console.error(e);failed.push(subj)}}
+ }catch(e){console.error(e);err=e.auth?'Ta connexion Google a expiré. Touche à nouveau le bouton.':'Gmail n’a pas répondu. Vérifie ta connexion Internet puis réessaie.'}
+ busy=false;if(files.length)await add(files);
+ const n=files.length,extra=$('msg').textContent;$('gmail').disabled=false;$('again').hidden=!skipped;
+ say([err,n?`${n} bordereau${n>1?'x':''} récupéré${n>1?'s':''}.`:err?'':'Aucun nouveau bordereau.',skipped?`${skipped} déjà traité${skipped>1?'s':''}, non repris.`:'',old?`${old} expiré${old>1?'s':''}, ignoré${old>1?'s':''}.`:'',n?extra:'',failed.length?`Non récupéré : ${failed.join(' ; ')}`:''].filter(Boolean).join(' '))}
+// Retour de Google après connexion
+{const q=new URLSearchParams(location.hash.slice(1)),o=store.get('oauth',null);
+ if(q.has('state')){history.replaceState(null,'',HERE);store.set('oauth',null);
+  if(o&&q.get('state')===o.st&&q.get('access_token')){store.set('tok',{t:q.get('access_token'),x:Date.now()+(+q.get('expires_in')||0)*1000});setTimeout(()=>fetchMail(o.all))}
+  else $('msg').textContent='La connexion à Google n’a pas abouti. Réessaie.'}}
+$('gmail').onclick=()=>fetchMail(false);$('again').onclick=()=>fetchMail(true);
+
+$('file').onchange=e=>{const f=[...e.target.files];e.target.value='';if(f.length)add(f)};
+let depth=0;addEventListener('dragenter',e=>{e.preventDefault();depth++;$('drop').classList.add('over')});
+addEventListener('dragleave',()=>{if(--depth<=0){depth=0;$('drop').classList.remove('over')}});
+addEventListener('dragover',e=>e.preventDefault());
+addEventListener('drop',e=>{e.preventDefault();depth=0;$('drop').classList.remove('over');const f=[...e.dataTransfer.files];if(f.length)add(f)});
+$('clear').onclick=()=>{mark(items);items=[];$('msg').textContent='';draw()};
+$('slip').onchange=()=>{store.set('slip',$('slip').checked);draw()};
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
+}</script>
+</body></html>
