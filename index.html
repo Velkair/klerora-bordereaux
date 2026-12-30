@@ -42,7 +42,7 @@ button:disabled{opacity:.45;cursor:default}
 @media(max-width:640px){#gm button{width:100%}}
 </style>
 <h1>Bordereaux en 10 × 15</h1>
-<div id="gm"><button id="gmail" class="main">Récupérer mes bordereaux Vinted</button><button id="again" hidden>Reprendre les déjà traités</button><p>Un seul bouton : l’outil lit les mails « Bordereau d’envoi » de Vinted dans ton Gmail et regroupe tout.</p></div>
+<div id="gm"><button id="gmail" class="main">Récupérer mes bordereaux Vinted</button><button id="again" hidden>Reprendre les déjà traités</button><p>Un seul bouton : l’outil regroupe les bordereaux Vinted de ta boîte Gmail. Colis envoyé ? Mets son mail à la corbeille, il ne reviendra plus.</p></div>
 <input id="file" type="file" accept="application/pdf,.pdf" multiple aria-label="Choisir des bordereaux PDF">
 <label id="drop" for="file">
 <div><b id="dropt">Ou dépose tes PDF ici</b>
@@ -114,10 +114,11 @@ dialog::backdrop{background:#000b}
 const $=i=>document.getElementById(i), W=283.465, H=425.197, M=4.25; // 100 x 150 mm, marge 1,5 mm
 // Cadres en points, origine en haut à gauche de la page A4. rot = rotation horaire à appliquer.
 const KNOWN={
+ 'Poste Italiane':{box:[10,6,264,289],rot:0},
  'Vinted Go':{box:[12,12,286,408],rot:0},
  'Mondial Relay':{box:[19.4,19.4,303.5,445.3],rot:0,slip:[323.4,190,588,330]},
  'Chronopost':{box:[91.5,510.5,551,825.5],rot:270,slip:[347,25,568,136]}};
-const NAMES=[['Vinted Go',/vintedgo|vinted go/i],['Chronopost',/chronopost|shop2shop/i],['Mondial Relay',/mondial relay|inpost|punto pack|point relais®/i],['Colissimo',/colissimo|la poste/i],['Relais Colis',/relais colis/i],['UPS',/\bUPS\b/],['DHL',/\bDHL\b/],['DPD',/\bDPD\b/],['GLS',/\bGLS\b/]];
+const NAMES=[['Poste Italiane',/poste italiane|poste\.it\b/i],['Vinted Go',/vintedgo|vinted go/i],['Chronopost',/chronopost|shop2shop/i],['Mondial Relay',/mondial relay|inpost|punto pack|point relais®/i],['Colissimo',/colissimo|la poste/i],['Relais Colis',/relais colis/i],['UPS',/\bUPS\b/],['DHL',/\bDHL\b/],['DPD',/\bDPD\b/],['GLS',/\bGLS\b/]];
 let items=[],cur=null,sel=null,uid=0,ready=null,busy=false;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const mark=l=>store.set('done',[...new Set([...store.get('done',[]),...l.map(i=>i.mid).filter(Boolean)])].slice(-500));
@@ -251,8 +252,10 @@ async function fetchMail(all){
  if(!self.GOOGLE_CLIENT_ID)return say('La connexion Google n’est pas encore configurée. En attendant, choisis tes PDF juste en dessous.');
  const tok=store.get('tok',{});if(!tok.t||tok.x<Date.now()+6e4)return login(all);
  busy=true;$('gmail').disabled=true;$('again').hidden=true;say('Connexion à Gmail…');
- const files=[],failed=[];let skipped=0,old=0,err='';
- try{const list=(await api('messages?'+new URLSearchParams({q:'from:no-reply@vinted.fr subject:bordereau newer_than:10d',includeSpamTrash:true,maxResults:100}))).messages||[];
+ const files=[],failed=[];let skipped=0,old=0,trash=0,err='';
+ try{const find=async t=>(await api('messages?'+new URLSearchParams({q:'from:no-reply@vinted.fr subject:bordereau newer_than:10d',includeSpamTrash:t,maxResults:100}))).messages||[];
+  // Un mail mis à la corbeille = colis déjà fait, sur tous les appareils.
+  const every=await find(true),list=all?every:await find(false);trash=every.length-list.length;
   const done=new Set(all?[]:store.get('done',[]));let k=0;
   for(const {id} of list.reverse()){k++;say(`Bordereau ${k} sur ${list.length}…`);
    if(done.has(id)){skipped++;continue}
@@ -268,8 +271,8 @@ async function fetchMail(all){
    }catch(e){if(e.auth)throw e;console.error(e);failed.push(subj)}}
  }catch(e){console.error(e);err=e.auth?'Ta connexion Google a expiré. Touche à nouveau le bouton.':'Gmail n’a pas répondu. Vérifie ta connexion Internet puis réessaie.'}
  busy=false;if(files.length)await add(files);
- const n=files.length,extra=$('msg').textContent;$('gmail').disabled=false;$('again').hidden=!skipped;
- say([err,n?`${n} bordereau${n>1?'x':''} récupéré${n>1?'s':''}.`:err?'':'Aucun nouveau bordereau.',skipped?`${skipped} déjà traité${skipped>1?'s':''}, non repris.`:'',old?`${old} expiré${old>1?'s':''}, ignoré${old>1?'s':''}.`:'',n?extra:'',failed.length?`Non récupéré : ${failed.join(' ; ')}`:''].filter(Boolean).join(' '))}
+ const n=files.length,extra=$('msg').textContent;$('gmail').disabled=false;$('again').hidden=!skipped&&!trash;
+ say([err,n?`${n} bordereau${n>1?'x':''} récupéré${n>1?'s':''}.`:err?'':'Aucun nouveau bordereau.',trash?`${trash} dans la corbeille, donc déjà fait${trash>1?'s':''}.`:'',skipped?`${skipped} déjà traité${skipped>1?'s':''}, non repris.`:'',old?`${old} expiré${old>1?'s':''}, ignoré${old>1?'s':''}.`:'',n?extra:'',failed.length?`Non récupéré : ${failed.join(' ; ')}`:''].filter(Boolean).join(' '))}
 // Retour de Google après connexion
 {const q=new URLSearchParams(location.hash.slice(1)),o=store.get('oauth',null);
  if(q.has('state')){history.replaceState(null,'',HERE);store.set('oauth',null);
